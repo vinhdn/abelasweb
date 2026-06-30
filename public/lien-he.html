@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Liên hệ với ABE để được tư vấn và báo giá dịch vụ thí nghiệm kiểm định xây dựng. Địa chỉ: Số 5 đường 3A, Long Bình, TP.HCM. Tel: 0982 238 668.">
+  <title>Liên Hệ | ABE - Thí Nghiệm Kiểm Định</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A2342'/><text y='.9em' font-size='60' x='12' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="header-top__contacts">
+        <a href="tel:0982238668"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+        <a href="mailto:thinghiemabe@gmail.com"><i class="fas fa-envelope"></i> thinghiemabe@gmail.com</a>
+      </div>
+      <div class="header-top__right">
+        <div class="header-top__socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="logo-mark">ABE</div>
+        <div class="logo-text">
+          <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+          <span class="logo-text__sub">Construction Testing &amp; Certification</span>
+        </div>
+      </a>
+      <ul class="navbar__menu">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="has-dropdown">
+          <a href="ve-chung-toi.html">Giới thiệu <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            <li><a href="ve-chung-toi.html#nang-luc">Hồ sơ năng lực</a></li>
+          </ul>
+        </li>
+        <li><a href="du-an.html">Dự án</a></li>
+        <li class="has-dropdown">
+          <a href="thi-nghiem.html">Thí nghiệm <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="thi-nghiem.html#nhan-su">Nhân sự</a></li>
+            <li><a href="thi-nghiem.html#thiet-bi">Thiết bị</a></li>
+            <li><a href="thi-nghiem.html#chung-chi">Chứng chỉ</a></li>
+          </ul>
+        </li>
+        <li><a href="tin-tuc.html">Tin tức</a></li>
+        <li class="active"><a href="lien-he.html" class="btn-cta">Liên hệ</a></li>
+      </ul>
+      <button class="navbar__toggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Liên Hệ &amp; Tư Vấn</h1>
+    <p>Chúng tôi sẵn sàng hỗ trợ bạn — phản hồi trong vòng 2 giờ làm việc</p>
+    <nav class="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">›</span>
+      <span class="cur">Liên hệ</span>
+    </nav>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Form -->
+      <div>
+        <form class="contact-form" action="#" method="post" novalidate>
+          <h3>Gửi Yêu Cầu Tư Vấn</h3>
+          <p style="color:var(--gray-500);font-size:.875rem;margin-bottom:24px">Điền thông tin bên dưới và chúng tôi sẽ liên hệ lại sớm nhất.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Họ và tên <span style="color:#e53e3e">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại <span style="color:#e53e3e">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="0912 345 678" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="company">Tên đơn vị / Công ty</label>
+              <input type="text" id="company" name="company" placeholder="Công ty XYZ">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Dịch vụ cần tư vấn</label>
+            <select id="service" name="service">
+              <option value="">-- Chọn dịch vụ --</option>
+              <option>Thí nghiệm cọc (PDA/PIT)</option>
+              <option>Kiểm định bê tông</option>
+              <option>Kiểm định thép</option>
+              <option>Thí nghiệm nền đất</option>
+              <option>Vật liệu xây dựng</option>
+              <option>Tư vấn kỹ thuật nền móng</option>
+              <option>Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Nội dung cần tư vấn <span style="color:#e53e3e">*</span></label>
+            <textarea id="message" name="message" placeholder="Mô tả ngắn về dự án và yêu cầu thí nghiệm của bạn…" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px">
+            <i class="fas fa-paper-plane"></i> Gửi yêu cầu ngay
+          </button>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <div class="contact-info-card">
+          <h3>Thông Tin Liên Hệ</h3>
+          <p>Luôn sẵn sàng hỗ trợ bạn trong giờ hành chính và các trường hợp khẩn cấp.</p>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fas fa-building"></i></div>
+            <div>
+              <span class="contact-info-item__label">Tên công ty</span>
+              <span class="contact-info-item__value">Công ty CP Thí Nghiệm Kiểm Định ABE</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fas fa-id-card"></i></div>
+            <div>
+              <span class="contact-info-item__label">Mã số thuế</span>
+              <span class="contact-info-item__value">0313306483</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <span class="contact-info-item__label">Địa chỉ</span>
+              <span class="contact-info-item__value">Số 5 đường 3A, Khu dân cư Phước Thiện,<br>Phường Long Bình, TP. Hồ Chí Minh</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <span class="contact-info-item__label">Điện thoại</span>
+              <span class="contact-info-item__value"><a href="tel:0982238668">0982 238 668</a></span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <span class="contact-info-item__label">Email</span>
+              <span class="contact-info-item__value"><a href="mailto:thinghiemabe@gmail.com">thinghiemabe@gmail.com</a></span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <span class="contact-info-item__label">Giờ làm việc</span>
+              <span class="contact-info-item__value">Thứ 2 – Thứ 6: 7:30 – 17:30<br>Thứ 7: 7:30 – 12:00</span>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)">
+            <p style="color:rgba(255,255,255,.4);font-size:.8rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px">Theo dõi chúng tôi</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fas fa-comment-dots"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="section section--gray" style="padding-top:0">
+  <div class="container">
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4!2d106.8!3d10.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sThi+Nghiem+Kiem+Dinh+ABE!5e0!3m2!1svi!2svn!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Bản đồ ABE"
+      ></iframe>
+    </div>
+    <p style="text-align:center;margin-top:12px;font-size:.85rem;color:var(--gray-500)">
+      <i class="fas fa-map-marker-alt" style="color:var(--orange)"></i>
+      Số 5 đường 3A, Khu dân cư Phước Thiện, Phường Long Bình, TP. Hồ Chí Minh
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="logo-mark">ABE</div>
+          <div class="logo-text">
+            <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+            <span class="logo-text__sub">Construction Testing</span>
+          </div>
+        </div>
+        <p>Công ty CP Thí Nghiệm Kiểm Định ABE — đơn vị kiểm định chất lượng xây dựng uy tín với hơn 15 năm kinh nghiệm tại TP.HCM.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Điều hướng</h4>
+        <div class="footer-links">
+          <a href="index.html">Trang chủ</a>
+          <a href="ve-chung-toi.html">Về chúng tôi</a>
+          <a href="du-an.html">Dự án</a>
+          <a href="thi-nghiem.html">Thí nghiệm</a>
+          <a href="tin-tuc.html">Tin tức</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <div class="footer-links">
+          <a href="thi-nghiem.html">Thí nghiệm cọc</a>
+          <a href="thi-nghiem.html">Kiểm định bê tông</a>
+          <a href="thi-nghiem.html">Kiểm định thép</a>
+          <a href="thi-nghiem.html">Thí nghiệm nền móng</a>
+          <a href="thi-nghiem.html">Vật liệu xây dựng</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Số 5 đường 3A, Khu dân cư Phước Thiện, P. Long Bình, TP. Hồ Chí Minh</p>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <p><a href="tel:0982238668">0982 238 668</a></p>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <p><a href="mailto:thinghiemabe@gmail.com">thinghiemabe@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Công ty CP Thí Nghiệm Kiểm Định ABE. All rights reserved.</p>
+      <p><a href="#">Chính sách bảo mật</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <button class="float-btn float-btn--top" aria-label="Về đầu trang"><i class="fas fa-chevron-up"></i></button>
+  <a href="tel:0982238668" class="float-btn float-btn--phone" aria-label="Gọi ngay"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "vpn-phudien"
+  },
+  "targets": {
+    "vpn-phudien": {
+      "hosting": {
+        "abelas": [
+          "abelas-site"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

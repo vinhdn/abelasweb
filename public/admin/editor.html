@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soạn bài viết | ABE Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A2342'/><text y='.9em' font-size='60' x='12' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#F0F4F8;color:#2D3748;min-height:100vh;display:flex}
+
+    /* Sidebar (same as dashboard) */
+    .sidebar{width:260px;background:#0A2342;min-height:100vh;position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column}
+    .sidebar__logo{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .sidebar__logo a{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .s-logo-mark{background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;font-weight:800;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;letter-spacing:.5px;flex-shrink:0}
+    .s-logo-mark::after{content:'';position:absolute;bottom:-3px;right:-3px;width:10px;height:10px;background:#FF6A1A;border-radius:2px}
+    .s-logo-text{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:.5px}
+    .s-logo-sub{font-size:.65rem;color:rgba(255,255,255,.4)}
+    .sidebar__nav{padding:16px 0;flex:1}
+    .nav-section{padding:8px 20px 4px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3)}
+    .nav-link{display:flex;align-items:center;gap:10px;padding:10px 20px;color:rgba(255,255,255,.6);font-size:.875rem;font-weight:500;text-decoration:none;transition:all .2s;border-left:3px solid transparent}
+    .nav-link:hover{color:#fff;background:rgba(255,255,255,.06)}
+    .nav-link.active{color:#fff;background:rgba(255,106,26,.15);border-left-color:#FF6A1A}
+    .nav-link i{width:18px;text-align:center;font-size:.9rem}
+    .sidebar__footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
+    .user-info{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .user-avatar{width:34px;height:34px;background:#FF6A1A;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;flex-shrink:0}
+    .user-name{font-size:.8rem;font-weight:600;color:#fff}
+    .user-email{font-size:.7rem;color:rgba(255,255,255,.4)}
+    .btn-logout{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:none;border-radius:6px;font-size:.8rem;cursor:pointer;transition:all .2s;font-family:inherit}
+    .btn-logout:hover{background:rgba(239,68,68,.2);color:#FCA5A5}
+
+    /* Main */
+    .main{margin-left:260px;flex:1}
+    .topbar{background:#fff;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0;position:sticky;top:0;z-index:10}
+    .topbar__title{font-size:1.1rem;font-weight:700;color:#1A202C}
+    .topbar__actions{display:flex;align-items:center;gap:10px}
+    .btn-save-draft{padding:9px 18px;border-radius:8px;border:1.5px solid #E2E8F0;background:#fff;font-family:inherit;font-size:.875rem;font-weight:600;cursor:pointer;color:#2D3748;transition:all .2s}
+    .btn-save-draft:hover{border-color:#0A2342;color:#0A2342}
+    .btn-publish{padding:9px 18px;border-radius:8px;border:none;background:#FF6A1A;color:#fff;font-family:inherit;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px}
+    .btn-publish:hover{background:#E05510}
+    .btn-publish:disabled,.btn-save-draft:disabled{opacity:.5;cursor:not-allowed}
+
+    /* Editor layout */
+    .editor-layout{display:grid;grid-template-columns:1fr 300px;gap:20px;padding:24px;align-items:start}
+    .editor-main{display:flex;flex-direction:column;gap:16px}
+    .editor-sidebar-panel{display:flex;flex-direction:column;gap:16px;position:sticky;top:84px}
+
+    /* Cards */
+    .card{background:#fff;border-radius:12px;border:1px solid #E2E8F0;padding:20px}
+    .card-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#718096;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+    .card-title i{color:#A0AEC0}
+
+    /* Form */
+    .form-group{margin-bottom:16px}
+    .form-group:last-child{margin-bottom:0}
+    label{display:block;font-size:.8rem;font-weight:600;color:#4A5568;margin-bottom:6px}
+    input[type=text],input[type=url],textarea,select{width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-family:inherit;font-size:.9rem;color:#2D3748;outline:none;transition:border-color .2s;background:#F7F9FC}
+    input[type=text]:focus,input[type=url]:focus,textarea:focus,select:focus{border-color:#0A2342;background:#fff}
+    textarea{resize:vertical;min-height:80px}
+    .char-count{text-align:right;font-size:.7rem;color:#A0AEC0;margin-top:4px}
+
+    /* Title input */
+    .title-input{width:100%;font-size:1.5rem;font-weight:800;color:#1A202C;border:none;outline:none;font-family:inherit;background:transparent;resize:none;line-height:1.4;min-height:56px}
+    .title-input::placeholder{color:#CBD5E0}
+
+    /* Slug */
+    .slug-wrap{display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1.5px solid #E2E8F0;border-radius:8px;padding:8px 12px}
+    .slug-prefix{font-size:.8rem;color:#A0AEC0;white-space:nowrap}
+    .slug-input{border:none;background:none;font-family:inherit;font-size:.825rem;color:#2D3748;outline:none;flex:1;min-width:0}
+
+    /* Quill editor */
+    .ql-container.ql-snow{border:1.5px solid #E2E8F0;border-top:none;border-radius:0 0 8px 8px;font-family:'Inter',sans-serif;font-size:.9rem}
+    .ql-toolbar.ql-snow{border:1.5px solid #E2E8F0;border-radius:8px 8px 0 0}
+    .ql-editor{min-height:360px;line-height:1.75;color:#2D3748}
+    .ql-editor p,.ql-editor li{margin-bottom:8px}
+    .ql-editor h1,.ql-editor h2,.ql-editor h3{margin-bottom:12px;margin-top:20px;color:#1A202C}
+
+    /* Image upload */
+    .img-upload-area{border:2px dashed #E2E8F0;border-radius:10px;padding:28px 16px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+    .img-upload-area:hover,.img-upload-area.drag-over{border-color:#FF6A1A;background:rgba(255,106,26,.04)}
+    .img-upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .img-upload-area i{font-size:1.8rem;color:#CBD5E0;display:block;margin-bottom:8px}
+    .img-upload-area p{font-size:.8rem;color:#A0AEC0;line-height:1.5}
+    .img-preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #E2E8F0}
+    .img-remove{display:flex;align-items:center;gap:6px;background:#FEF2F2;color:#DC2626;border:none;border-radius:6px;padding:6px 12px;font-size:.78rem;cursor:pointer;margin-top:8px;font-family:inherit;width:100%;justify-content:center}
+    .img-remove:hover{background:#FEE2E2}
+    .upload-progress{height:4px;background:#E2E8F0;border-radius:2px;margin-top:8px;overflow:hidden;display:none}
+    .upload-progress-bar{height:100%;background:#FF6A1A;border-radius:2px;transition:width .3s;width:0}
+
+    /* Toggle switch */
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+    .toggle-label{font-size:.85rem;font-weight:500;color:#2D3748}
+    .toggle-sub{font-size:.75rem;color:#A0AEC0;margin-top:1px}
+    .toggle{position:relative;width:40px;height:22px;flex-shrink:0}
+    .toggle input{opacity:0;width:0;height:0}
+    .toggle-slider{position:absolute;inset:0;background:#CBD5E0;border-radius:100px;cursor:pointer;transition:background .2s}
+    .toggle-slider::before{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;left:3px;top:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    .toggle input:checked+.toggle-slider{background:#FF6A1A}
+    .toggle input:checked+.toggle-slider::before{transform:translateX(18px)}
+    .divider{border:none;border-top:1px solid #F0F4F8;margin:4px 0}
+
+    /* Back link */
+    .back-link{display:flex;align-items:center;gap:7px;color:#718096;font-size:.875rem;text-decoration:none;transition:color .2s}
+    .back-link:hover{color:#0A2342}
+
+    /* Toast */
+    .toast{position:fixed;bottom:24px;right:24px;background:#1A202C;color:#fff;padding:12px 20px;border-radius:10px;font-size:.875rem;font-weight:500;z-index:9999;opacity:0;transform:translateY(8px);transition:all .3s;display:flex;align-items:center;gap:10px;max-width:360px}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .toast.success{background:#16a34a}
+    .toast.error{background:#DC2626}
+
+    .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    @media(max-width:1024px){.editor-layout{grid-template-columns:1fr}.editor-sidebar-panel{position:static}}
+    @media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.topbar,.editor-layout{padding:16px}}
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar__logo">
+    <a href="../index.html" target="_blank">
+      <div class="s-logo-mark">ABE</div>
+      <div>
+        <div class="s-logo-text">ABE Admin</div>
+        <div class="s-logo-sub">Quản trị nội dung</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar__nav">
+    <div class="nav-section">Quản lý</div>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+    <a href="editor.html" class="nav-link active"><i class="fas fa-plus-circle"></i> Bài viết mới</a>
+    <div class="nav-section" style="margin-top:8px">Cài đặt</div>
+    <a href="../index.html" target="_blank" class="nav-link"><i class="fas fa-external-link-alt"></i> Xem trang web</a>
+  </nav>
+  <div class="sidebar__footer">
+    <div class="user-info">
+      <div class="user-avatar" id="userAvatar">A</div>
+      <div>
+        <div class="user-name" id="userName">Admin</div>
+        <div class="user-email" id="userEmail">—</div>
+      </div>
+    </div>
+    <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <a href="dashboard.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> <span id="pageTitle">Bài viết mới</span>
+    </a>
+    <div class="topbar__actions">
+      <button class="btn-save-draft" id="btnDraft">
+        <i class="fas fa-save"></i> Lưu nháp
+      </button>
+      <button class="btn-publish" id="btnPublish">
+        <i class="fas fa-paper-plane"></i> Xuất bản
+      </button>
+    </div>
+  </header>
+
+  <div class="editor-layout">
+    <!-- Main editor -->
+    <div class="editor-main">
+      <!-- Title & Slug -->
+      <div class="card">
+        <textarea class="title-input" id="titleInput" placeholder="Tiêu đề bài viết…" rows="2" maxlength="200"></textarea>
+        <hr class="divider" style="margin:12px 0">
+        <div class="slug-wrap">
+          <span class="slug-prefix">abelas-site.web.app/bai-viet?id=</span>
+          <input type="text" class="slug-input" id="slugInput" placeholder="slug-bai-viet" readonly>
+        </div>
+      </div>
+
+      <!-- Content editor -->
+      <div class="card" style="padding:0;overflow:hidden">
+        <div id="quillEditor"></div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="editor-sidebar-panel">
+      <!-- Cover image -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-image"></i> Ảnh bìa</div>
+        <div id="imageUploadArea" class="img-upload-area">
+          <input type="file" id="imageInput" accept="image/*">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Kéo thả hoặc click để chọn ảnh<br><small>JPG, PNG, WebP — tối đa 5MB</small></p>
+        </div>
+        <div id="imagePreviewWrap" style="display:none">
+          <img id="imagePreview" class="img-preview" alt="Preview">
+          <button class="img-remove" id="removeImage"><i class="fas fa-times"></i> Xóa ảnh</button>
+        </div>
+        <div class="upload-progress" id="uploadProgress">
+          <div class="upload-progress-bar" id="uploadBar"></div>
+        </div>
+      </div>
+
+      <!-- Post settings -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-cog"></i> Cài đặt bài viết</div>
+
+        <div class="form-group">
+          <label>Chủ đề / Danh mục</label>
+          <select id="categoryInput">
+            <option value="Kiến thức">Kiến thức</option>
+            <option value="Kỹ thuật">Kỹ thuật</option>
+            <option value="Kinh nghiệm">Kinh nghiệm</option>
+            <option value="Hướng dẫn">Hướng dẫn</option>
+            <option value="Tin tức ABE">Tin tức ABE</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Mô tả ngắn (excerpt)</label>
+          <textarea id="excerptInput" maxlength="220" placeholder="Tóm tắt nội dung bài viết…" rows="3"></textarea>
+          <div class="char-count"><span id="excerptCount">0</span>/220</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="toggle-row" style="margin-bottom:12px">
+          <div>
+            <div class="toggle-label">Xuất bản</div>
+            <div class="toggle-sub">Hiển thị công khai</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="publishedToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Nổi bật</div>
+            <div class="toggle-sub">Hiển thị trang chủ</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="featuredToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Author -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-user"></i> Tác giả</div>
+        <div class="form-group" style="margin:0">
+          <input type="text" id="authorInput" placeholder="Tên tác giả" value="ABE Admin">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase + Quill -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+<script>
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const storage = firebase.storage();
+
+  const params = new URLSearchParams(window.location.search);
+  const editId = params.get('id');
+  let currentImagePath = null;
+  let currentUser = null;
+
+  // Quill init
+  const quill = new Quill('#quillEditor', {
+    theme: 'snow',
+    placeholder: 'Nội dung bài viết…',
+    modules: {
+      toolbar: [
+        [{ header: [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['blockquote', 'code-block'],
+        ['link'],
+        [{ align: [] }],
+        ['clean']
+      ]
+    }
+  });
+
+  // Auth guard
+  auth.onAuthStateChanged(async (user) => {
+    if (!user) { window.location.href = 'index.html'; return; }
+    const token = await user.getIdTokenResult();
+    if (!token.claims.admin) { await auth.signOut(); window.location.href = 'index.html'; return; }
+    currentUser = user;
+    document.getElementById('userName').textContent = user.displayName || 'Admin';
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('userAvatar').textContent = (user.displayName || user.email)[0].toUpperCase();
+    if (editId) loadPost(editId);
+  });
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await auth.signOut();
+    window.location.href = 'index.html';
+  });
+
+  // Load post for editing
+  async function loadPost(id) {
+    document.getElementById('pageTitle').textContent = 'Chỉnh sửa bài viết';
+    try {
+      const doc = await db.collection('posts').doc(id).get();
+      if (!doc.exists) { showToast('Không tìm thấy bài viết', 'error'); return; }
+      const p = doc.data();
+      document.getElementById('titleInput').value = p.title || '';
+      document.getElementById('slugInput').value = p.slug || id;
+      document.getElementById('categoryInput').value = p.category || 'Kiến thức';
+      document.getElementById('excerptInput').value = p.excerpt || '';
+      document.getElementById('authorInput').value = p.author || 'ABE Admin';
+      document.getElementById('publishedToggle').checked = !!p.published;
+      document.getElementById('featuredToggle').checked = !!p.featured;
+      updateExcerptCount();
+      quill.root.innerHTML = p.content || '';
+      currentImagePath = p.imagePath || null;
+      if (p.imageUrl) {
+        document.getElementById('imageUploadArea').style.display = 'none';
+        document.getElementById('imagePreviewWrap').style.display = 'block';
+        document.getElementById('imagePreview').src = p.imageUrl;
+      }
+    } catch (e) { showToast('Lỗi tải bài viết: ' + e.message, 'error'); }
+  }
+
+  // Auto-generate slug from title
+  document.getElementById('titleInput').addEventListener('input', function () {
+    if (!editId) {
+      document.getElementById('slugInput').value = toSlug(this.value);
+    }
+  });
+
+  // Excerpt counter
+  document.getElementById('excerptInput').addEventListener('input', updateExcerptCount);
+  function updateExcerptCount() {
+    const len = document.getElementById('excerptInput').value.length;
+    document.getElementById('excerptCount').textContent = len;
+  }
+
+  // Image upload
+  const imageInput = document.getElementById('imageInput');
+  const uploadArea = document.getElementById('imageUploadArea');
+
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+  uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.classList.remove('drag-over');
+    if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+  });
+
+  imageInput.addEventListener('change', () => {
+    if (imageInput.files[0]) handleImageFile(imageInput.files[0]);
+  });
+
+  function handleImageFile(file) {
+    if (!file.type.startsWith('image/')) { showToast('Vui lòng chọn file ảnh', 'error'); return; }
+    if (file.size > 5 * 1024 * 1024) { showToast('Ảnh quá lớn (tối đa 5MB)', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('imagePreview').src = e.target.result;
+      document.getElementById('imageUploadArea').style.display = 'none';
+      document.getElementById('imagePreviewWrap').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('removeImage').addEventListener('click', () => {
+    document.getElementById('imageUploadArea').style.display = 'block';
+    document.getElementById('imagePreviewWrap').style.display = 'none';
+    document.getElementById('imagePreview').src = '';
+    imageInput.value = '';
+    currentImagePath = null;
+  });
+
+  // Upload image to Storage and return URL
+  async function uploadImage(file) {
+    const ext = file.name.split('.').pop();
+    const path = `posts/${Date.now()}-${Math.random().toString(36).substr(2,9)}.${ext}`;
+    const ref = storage.ref(path);
+    const progress = document.getElementById('uploadProgress');
+    const bar = document.getElementById('uploadBar');
+    progress.style.display = 'block';
+
+    return new Promise((resolve, reject) => {
+      const task = ref.put(file);
+      task.on('state_changed',
+        snap => {
+          const pct = (snap.bytesTransferred / snap.totalBytes) * 100;
+          bar.style.width = pct + '%';
+        },
+        err => { progress.style.display = 'none'; reject(err); },
+        async () => {
+          const url = await ref.getDownloadURL();
+          progress.style.display = 'none';
+          bar.style.width = '0';
+          resolve({ url, path });
+        }
+      );
+    });
+  }
+
+  // Save post
+  async function savePost(publish) {
+    const title = document.getElementById('titleInput').value.trim();
+    if (!title) { showToast('Vui lòng nhập tiêu đề', 'error'); return; }
+
+    const content = quill.root.innerHTML;
+    if (content === '<p><br></p>' || !content.trim()) {
+      showToast('Vui lòng nhập nội dung bài viết', 'error'); return;
+    }
+
+    const btnDraft = document.getElementById('btnDraft');
+    const btnPublish = document.getElementById('btnPublish');
+    btnDraft.disabled = true;
+    btnPublish.disabled = true;
+    btnPublish.innerHTML = '<div class="spinner"></div> Đang lưu…';
+
+    try {
+      // Handle image upload
+      let imageUrl = document.getElementById('imagePreview').src || null;
+      let imagePath = currentImagePath;
+
+      if (imageInput.files[0]) {
+        // Delete old image if replacing
+        if (currentImagePath) {
+          await storage.ref(currentImagePath).delete().catch(() => {});
+        }
+        const result = await uploadImage(imageInput.files[0]);
+        imageUrl = result.url;
+        imagePath = result.path;
+      } else if (!document.getElementById('imagePreviewWrap').style.display !== 'none') {
+        imageUrl = null;
+        imagePath = null;
+      }
+
+      // If image was removed
+      if (document.getElementById('imageUploadArea').style.display !== 'none') {
+        if (currentImagePath) {
+          await storage.ref(currentImagePath).delete().catch(() => {});
+        }
+        imageUrl = null;
+        imagePath = null;
+      }
+
+      const slug = document.getElementById('slugInput').value.trim() || toSlug(title);
+      const postData = {
+        title,
+        slug,
+        category: document.getElementById('categoryInput').value,
+        excerpt: document.getElementById('excerptInput').value.trim(),
+        content,
+        imageUrl: imageUrl || null,
+        imagePath: imagePath || null,
+        published: publish || document.getElementById('publishedToggle').checked,
+        featured: document.getElementById('featuredToggle').checked,
+        author: document.getElementById('authorInput').value.trim() || 'ABE Admin',
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      };
+
+      if (editId) {
+        await db.collection('posts').doc(editId).update(postData);
+        showToast('Đã cập nhật bài viết!', 'success');
+      } else {
+        postData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+        const ref = await db.collection('posts').add(postData);
+        // Update URL to edit mode
+        window.history.replaceState({}, '', `editor.html?id=${ref.id}`);
+        document.getElementById('pageTitle').textContent = 'Chỉnh sửa bài viết';
+        showToast('Đã tạo bài viết!', 'success');
+      }
+
+      if (publish) {
+        await db.collection('posts').doc(editId || db.collection('posts').doc().id)
+          .update({ published: true }).catch(() => {});
+        document.getElementById('publishedToggle').checked = true;
+      }
+
+    } catch (e) {
+      showToast('Lỗi: ' + e.message, 'error');
+    } finally {
+      btnDraft.disabled = false;
+      btnPublish.disabled = false;
+      btnPublish.innerHTML = '<i class="fas fa-paper-plane"></i> Xuất bản';
+    }
+  }
+
+  document.getElementById('btnDraft').addEventListener('click', () => savePost(false));
+  document.getElementById('btnPublish').addEventListener('click', () => savePost(true));
+
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast show ${type}`;
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>

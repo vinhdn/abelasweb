@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="metaDesc" content="Bài viết từ ABE - Thí Nghiệm Kiểm Định">
+  <title id="pageTitle">Bài viết | ABE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A2342'/><text y='.9em' font-size='60' x='12' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .post-hero{background:linear-gradient(135deg,#0A2342 0%,#154070 100%);padding:148px 0 60px;position:relative;overflow:hidden}
+    .post-hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.03'%3E%3Cpath d='M0 0h4v4H0V0z'/%3E%3C/g%3E%3C/svg%3E")}
+    .post-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;position:relative}
+    .post-cat{background:var(--orange);color:#fff;padding:4px 12px;border-radius:100px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+    .post-date,.post-author{color:rgba(255,255,255,.5);font-size:.85rem;display:flex;align-items:center;gap:6px}
+    .post-title{color:#fff;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;max-width:800px;line-height:1.2;position:relative}
+    .post-excerpt-hero{color:rgba(255,255,255,.65);font-size:1.05rem;max-width:680px;margin-top:16px;line-height:1.7;position:relative}
+
+    .post-layout{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;padding:48px 0}
+    .post-cover{width:100%;max-height:480px;object-fit:cover;border-radius:var(--radius-xl);margin-bottom:36px;display:block}
+    .post-content{font-size:1rem;line-height:1.85;color:#2D3748}
+    .post-content h1,.post-content h2,.post-content h3{color:#1A202C;margin-top:32px;margin-bottom:14px}
+    .post-content h2{font-size:1.5rem;padding-bottom:8px;border-bottom:2px solid #E2E8F0}
+    .post-content p{margin-bottom:16px}
+    .post-content ul,.post-content ol{margin:0 0 16px 24px;line-height:1.85}
+    .post-content li{margin-bottom:8px}
+    .post-content blockquote{border-left:4px solid var(--orange);padding:12px 20px;background:rgba(255,106,26,.06);border-radius:0 8px 8px 0;margin:20px 0;color:#4A5568;font-style:italic}
+    .post-content code{background:#F0F4F8;padding:2px 6px;border-radius:4px;font-size:.9em;color:#2D3748}
+    .post-content pre{background:#1A202C;color:#E2E8F0;padding:20px;border-radius:8px;overflow-x:auto;margin:20px 0;font-size:.875rem;line-height:1.6}
+    .post-content img{max-width:100%;border-radius:8px;margin:20px 0}
+    .post-content a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+    .post-content a:hover{color:var(--orange)}
+
+    /* Sidebar */
+    .post-sidebar{position:sticky;top:100px}
+    .sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px}
+    .sidebar-card h3{font-size:1rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--orange);display:inline-block}
+    .related-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-200)}
+    .related-item:last-child{border:none;padding-bottom:0}
+    .related-thumb{width:64px;height:52px;border-radius:6px;background:linear-gradient(135deg,var(--navy),var(--navy-600));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:1rem;overflow:hidden}
+    .related-thumb img{width:100%;height:100%;object-fit:cover}
+    .related-title{font-size:.825rem;font-weight:600;color:var(--gray-900);line-height:1.4;transition:color var(--transition);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .related-item:hover .related-title{color:var(--navy)}
+    .related-date{font-size:.72rem;color:var(--gray-400);margin-top:4px;display:flex;align-items:center;gap:4px}
+
+    /* Loading / error */
+    .loading-wrap,.error-wrap{min-height:50vh;display:flex;align-items:center;justify-content:center;padding:60px 20px;text-align:center}
+    .loading-wrap{flex-direction:column;gap:12px;color:var(--gray-500)}
+    .spin{width:36px;height:36px;border:3px solid var(--gray-200);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    @media(max-width:1024px){.post-layout{grid-template-columns:1fr}.post-sidebar{position:static}}
+    @media(max-width:768px){.post-layout{padding:32px 0}}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="header-top__contacts">
+        <a href="tel:0982238668"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+        <a href="mailto:thinghiemabe@gmail.com"><i class="fas fa-envelope"></i> thinghiemabe@gmail.com</a>
+      </div>
+      <div class="header-top__right">
+        <div class="header-top__socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="logo-mark">ABE</div>
+        <div class="logo-text">
+          <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+          <span class="logo-text__sub">Construction Testing &amp; Certification</span>
+        </div>
+      </a>
+      <ul class="navbar__menu">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="has-dropdown">
+          <a href="ve-chung-toi.html">Giới thiệu <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            <li><a href="ve-chung-toi.html#nang-luc">Hồ sơ năng lực</a></li>
+          </ul>
+        </li>
+        <li><a href="du-an.html">Dự án</a></li>
+        <li class="has-dropdown">
+          <a href="thi-nghiem.html">Thí nghiệm <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="thi-nghiem.html#nhan-su">Nhân sự</a></li>
+            <li><a href="thi-nghiem.html#thiet-bi">Thiết bị</a></li>
+          </ul>
+        </li>
+        <li class="active"><a href="tin-tuc.html">Tin tức</a></li>
+        <li><a href="lien-he.html" class="btn-cta">Liên hệ</a></li>
+      </ul>
+      <button class="navbar__toggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero (populated by JS) -->
+<section class="post-hero" id="postHero" style="display:none">
+  <div class="container">
+    <div class="post-meta">
+      <span class="post-cat" id="postCat">—</span>
+      <span class="post-date"><i class="fas fa-clock"></i> <span id="postDate">—</span></span>
+      <span class="post-author"><i class="fas fa-user"></i> <span id="postAuthor">—</span></span>
+    </div>
+    <h1 class="post-title" id="postTitle">—</h1>
+    <p class="post-excerpt-hero" id="postExcerpt"></p>
+    <nav class="breadcrumb" style="margin-top:20px">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">›</span>
+      <a href="tin-tuc.html">Tin tức</a>
+      <span class="sep">›</span>
+      <span class="cur" id="postTitleBread">Bài viết</span>
+    </nav>
+  </div>
+</section>
+
+<!-- Loading state -->
+<div class="loading-wrap" id="loadingWrap">
+  <div class="spin"></div>
+  <p>Đang tải bài viết…</p>
+</div>
+
+<!-- Error state -->
+<div class="error-wrap" id="errorWrap" style="display:none">
+  <div>
+    <div style="font-size:3rem;margin-bottom:16px">😕</div>
+    <h2 style="margin-bottom:12px">Không tìm thấy bài viết</h2>
+    <p style="color:var(--gray-500);margin-bottom:24px" id="errorMsg">Bài viết không tồn tại hoặc đã bị xóa.</p>
+    <a href="tin-tuc.html" class="btn btn-navy">Quay lại tin tức</a>
+  </div>
+</div>
+
+<!-- Post content -->
+<div id="postBody" style="display:none">
+  <div class="container">
+    <div class="post-layout">
+      <article>
+        <img src="" alt="" id="postCoverImg" class="post-cover" style="display:none">
+        <div class="post-content" id="postContent"></div>
+        <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--gray-200);display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:.875rem;color:var(--gray-500)">Chia sẻ:</span>
+          <a href="#" onclick="shareFB()" style="color:#1877F2;font-size:1.1rem"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" onclick="shareZalo()" style="color:#0068FF;font-size:1.1rem"><i class="fas fa-comment-dots"></i></a>
+          <a href="tin-tuc.html" class="btn btn-outline-navy" style="margin-left:auto;padding:8px 16px;font-size:.85rem">
+            <i class="fas fa-arrow-left"></i> Tin tức khác
+          </a>
+        </div>
+      </article>
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h3>Bài viết liên quan</h3>
+          <div id="relatedPosts">
+            <div style="text-align:center;padding:20px 0;color:var(--gray-400);font-size:.875rem">Đang tải…</div>
+          </div>
+        </div>
+        <div class="sidebar-card" style="background:var(--navy);border:none">
+          <h3 style="color:#fff;border-bottom-color:var(--orange)">Cần tư vấn?</h3>
+          <p style="color:rgba(255,255,255,.55);font-size:.85rem;margin:16px 0 16px;line-height:1.7">Liên hệ ngay để được hỗ trợ kỹ thuật miễn phí.</p>
+          <a href="tel:0982238668" style="display:flex;align-items:center;gap:8px;color:var(--orange-light);font-weight:700;margin-bottom:12px"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+          <a href="lien-he.html" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Gửi yêu cầu</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="logo-mark">ABE</div>
+          <div class="logo-text">
+            <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+            <span class="logo-text__sub">Construction Testing</span>
+          </div>
+        </div>
+        <p>Công ty CP Thí Nghiệm Kiểm Định ABE — đơn vị kiểm định chất lượng xây dựng uy tín với hơn 15 năm kinh nghiệm.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Điều hướng</h4>
+        <div class="footer-links">
+          <a href="index.html">Trang chủ</a>
+          <a href="ve-chung-toi.html">Về chúng tôi</a>
+          <a href="du-an.html">Dự án</a>
+          <a href="thi-nghiem.html">Thí nghiệm</a>
+          <a href="tin-tuc.html">Tin tức</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <div class="footer-links">
+          <a href="thi-nghiem.html">Thí nghiệm cọc</a>
+          <a href="thi-nghiem.html">Kiểm định bê tông</a>
+          <a href="thi-nghiem.html">Kiểm định thép</a>
+          <a href="thi-nghiem.html">Thí nghiệm nền móng</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Số 5 đường 3A, P. Long Bình, TP. Hồ Chí Minh</p>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <p><a href="tel:0982238668">0982 238 668</a></p>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <p><a href="mailto:thinghiemabe@gmail.com">thinghiemabe@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Công ty CP Thí Nghiệm Kiểm Định ABE. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <button class="float-btn float-btn--top" aria-label="Về đầu trang"><i class="fas fa-chevron-up"></i></button>
+  <a href="tel:0982238668" class="float-btn float-btn--phone" aria-label="Gọi ngay"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script>
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const db = firebase.firestore();
+
+  const params = new URLSearchParams(window.location.search);
+  const postId = params.get('id');
+
+  async function loadPost() {
+    if (!postId) { showError('Không có ID bài viết.'); return; }
+    try {
+      const doc = await db.collection('posts').doc(postId).get();
+      if (!doc.exists || !doc.data().published) {
+        showError('Bài viết không tồn tại hoặc chưa được xuất bản.');
+        return;
+      }
+      renderPost({ id: doc.id, ...doc.data() });
+      loadRelated(doc.data().category, postId);
+    } catch (e) { showError('Lỗi tải bài viết: ' + e.message); }
+  }
+
+  function renderPost(p) {
+    document.getElementById('loadingWrap').style.display = 'none';
+    document.getElementById('postHero').style.display = 'block';
+    document.getElementById('postBody').style.display = 'block';
+
+    document.getElementById('pageTitle').textContent = p.title + ' | ABE';
+    document.getElementById('metaDesc').content = p.excerpt || p.title;
+    document.getElementById('postTitle').textContent = p.title;
+    document.getElementById('postTitleBread').textContent = p.title.length > 40 ? p.title.substr(0,40)+'…' : p.title;
+    document.getElementById('postCat').textContent = p.category || 'Tin tức';
+    document.getElementById('postDate').textContent = formatDate(p.createdAt);
+    document.getElementById('postAuthor').textContent = p.author || 'ABE';
+    document.getElementById('postExcerpt').textContent = p.excerpt || '';
+
+    if (p.imageUrl) {
+      const img = document.getElementById('postCoverImg');
+      img.src = p.imageUrl;
+      img.alt = p.title;
+      img.style.display = 'block';
+    }
+
+    document.getElementById('postContent').innerHTML = p.content || '';
+  }
+
+  async function loadRelated(category, excludeId) {
+    try {
+      const snap = await db.collection('posts')
+        .where('published', '==', true)
+        .where('category', '==', category)
+        .orderBy('createdAt', 'desc')
+        .limit(4)
+        .get();
+
+      const items = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(p => p.id !== excludeId)
+        .slice(0, 3);
+
+      if (!items.length) {
+        document.getElementById('relatedPosts').innerHTML = '<p style="font-size:.825rem;color:var(--gray-400);text-align:center;padding:12px 0">Chưa có bài viết liên quan</p>';
+        return;
+      }
+
+      document.getElementById('relatedPosts').innerHTML = items.map(p => `
+        <a href="bai-viet.html?id=${p.id}" class="related-item" style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-200);text-decoration:none">
+          <div class="related-thumb">
+            ${p.imageUrl ? `<img src="${p.imageUrl}" alt="">` : '<i class="fas fa-image"></i>'}
+          </div>
+          <div>
+            <div class="related-title">${escHtml(p.title)}</div>
+            <div class="related-date"><i class="fas fa-clock"></i>${formatDate(p.createdAt)}</div>
+          </div>
+        </a>
+      `).join('') + '<style>.related-item:last-child{border:none!important;padding-bottom:0!important}</style>';
+    } catch (e) {}
+  }
+
+  function showError(msg) {
+    document.getElementById('loadingWrap').style.display = 'none';
+    document.getElementById('errorWrap').style.display = 'flex';
+    document.getElementById('errorMsg').textContent = msg;
+  }
+
+  function escHtml(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function shareFB() { window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href),'_blank','width=600,height=400'); }
+  function shareZalo() { window.open('https://zalo.me/share?link='+encodeURIComponent(window.location.href),'_blank'); }
+
+  loadPost();
+</script>
+</body>
+</html>

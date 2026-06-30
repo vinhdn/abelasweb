@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dịch vụ thí nghiệm kiểm định của ABE: thí nghiệm cọc, kiểm định bê tông, thép, nền móng. Phòng thí nghiệm LAS-XD được Bộ Xây Dựng chứng nhận.">
+  <title>Thí Nghiệm | ABE - Thí Nghiệm Kiểm Định</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A2342'/><text y='.9em' font-size='60' x='12' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .service-detail{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:40px;margin-bottom:28px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+    .service-detail:hover{box-shadow:var(--shadow);border-color:var(--gray-300)}
+    .service-detail__icon-wrap{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-600) 100%);border-radius:var(--radius-lg);aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:3.5rem}
+    .service-detail__content h3{font-size:1.3rem;margin-bottom:12px;color:var(--gray-900)}
+    .service-detail__content>p{color:var(--gray-500);line-height:1.8;margin-bottom:20px}
+    .service-list{display:flex;flex-wrap:wrap;gap:10px}
+    .service-tag{background:var(--gray-100);color:var(--gray-700);padding:6px 14px;border-radius:100px;font-size:.8rem;font-weight:500}
+    .equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .equipment-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px;transition:all var(--transition)}
+    .equipment-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .equipment-card__icon{font-size:2rem;margin-bottom:14px;display:block}
+    .equipment-card h4{font-size:1rem;margin-bottom:8px;color:var(--gray-900)}
+    .equipment-card p{font-size:.8rem;color:var(--gray-500);line-height:1.6}
+    @media(max-width:768px){
+      .service-detail{grid-template-columns:1fr}
+      .service-detail__icon-wrap{max-width:120px;aspect-ratio:1}
+      .equipment-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:480px){.equipment-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="header-top__contacts">
+        <a href="tel:0982238668"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+        <a href="mailto:thinghiemabe@gmail.com"><i class="fas fa-envelope"></i> thinghiemabe@gmail.com</a>
+      </div>
+      <div class="header-top__right">
+        <div class="header-top__socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="logo-mark">ABE</div>
+        <div class="logo-text">
+          <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+          <span class="logo-text__sub">Construction Testing &amp; Certification</span>
+        </div>
+      </a>
+      <ul class="navbar__menu">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="has-dropdown">
+          <a href="ve-chung-toi.html">Giới thiệu <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            <li><a href="ve-chung-toi.html#nang-luc">Hồ sơ năng lực</a></li>
+          </ul>
+        </li>
+        <li><a href="du-an.html">Dự án</a></li>
+        <li class="has-dropdown active">
+          <a href="thi-nghiem.html">Thí nghiệm <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="thi-nghiem.html#nhan-su">Nhân sự</a></li>
+            <li><a href="thi-nghiem.html#thiet-bi">Thiết bị</a></li>
+            <li><a href="thi-nghiem.html#chung-chi">Chứng chỉ</a></li>
+          </ul>
+        </li>
+        <li><a href="tin-tuc.html">Tin tức</a></li>
+        <li><a href="lien-he.html" class="btn-cta">Liên hệ</a></li>
+      </ul>
+      <button class="navbar__toggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Dịch Vụ Thí Nghiệm</h1>
+    <p>Phòng thí nghiệm LAS-XD đạt tiêu chuẩn — kết quả chính xác, đáng tin cậy</p>
+    <nav class="breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="sep">›</span>
+      <span class="cur">Thí nghiệm</span>
+    </nav>
+  </div>
+</section>
+
+<!-- Services Detail -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Lĩnh vực</span>
+      <h2>Các Loại Hình Thí Nghiệm</h2>
+      <p>Chúng tôi cung cấp đầy đủ các dịch vụ thí nghiệm và kiểm định theo tiêu chuẩn TCVN và quốc tế</p>
+    </div>
+
+    <div class="service-detail">
+      <div class="service-detail__icon-wrap"><i class="fas fa-layer-group"></i></div>
+      <div class="service-detail__content">
+        <h3>Thí Nghiệm Cọc</h3>
+        <p>Thí nghiệm cọc là bước quan trọng trong kiểm tra chất lượng nền móng công trình. ABE cung cấp đầy đủ các phương pháp thí nghiệm cọc hiện đại nhất theo tiêu chuẩn TCVN và ASTM.</p>
+        <div class="service-list">
+          <span class="service-tag">PDA - Biến dạng lớn</span>
+          <span class="service-tag">PIT - Biến dạng nhỏ</span>
+          <span class="service-tag">Thử tĩnh tải</span>
+          <span class="service-tag">CAPWAP phân tích</span>
+          <span class="service-tag">Siêu âm kiểm tra cọc</span>
+          <span class="service-tag">Cọc khoan nhồi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-detail">
+      <div class="service-detail__icon-wrap"><i class="fas fa-cubes"></i></div>
+      <div class="service-detail__content">
+        <h3>Kiểm Định Bê Tông</h3>
+        <p>Kiểm định chất lượng bê tông trong tất cả các giai đoạn: từ thiết kế cấp phối, thi công đến nghiệm thu. Đảm bảo cường độ và độ bền vật liệu theo đúng thiết kế.</p>
+        <div class="service-list">
+          <span class="service-tag">Cường độ nén mẫu bê tông</span>
+          <span class="service-tag">Độ sụt Slump</span>
+          <span class="service-tag">Hàm lượng xi măng</span>
+          <span class="service-tag">Súng bật nảy Schmidt</span>
+          <span class="service-tag">Siêu âm bê tông</span>
+          <span class="service-tag">Bê tông khoan lõi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-detail">
+      <div class="service-detail__icon-wrap"><i class="fas fa-tools"></i></div>
+      <div class="service-detail__content">
+        <h3>Kiểm Định Thép &amp; Kim Loại</h3>
+        <p>Thí nghiệm cơ lý và hóa học các loại thép xây dựng: thép thanh vằn, thép dự ứng lực, thép hình, thép cuộn. Kiểm tra đạt tiêu chuẩn TCVN 1651.</p>
+        <div class="service-list">
+          <span class="service-tag">Thử kéo — độ bền kéo</span>
+          <span class="service-tag">Thử uốn gấp khúc</span>
+          <span class="service-tag">Phân tích thành phần hóa học</span>
+          <span class="service-tag">Độ cứng Brinell</span>
+          <span class="service-tag">Thép thanh vằn CB300-V</span>
+          <span class="service-tag">Thép dự ứng lực</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-detail">
+      <div class="service-detail__icon-wrap"><i class="fas fa-mountain"></i></div>
+      <div class="service-detail__content">
+        <h3>Thí Nghiệm Nền Đất</h3>
+        <p>Khảo sát địa chất công trình, thí nghiệm nền đất tại hiện trường và trong phòng thí nghiệm, đánh giá sức chịu tải và đặc tính biến dạng của đất nền.</p>
+        <div class="service-list">
+          <span class="service-tag">SPT — Xuyên tiêu chuẩn</span>
+          <span class="service-tag">Cắt cánh hiện trường VST</span>
+          <span class="service-tag">Nén một trục</span>
+          <span class="service-tag">Cắt trực tiếp</span>
+          <span class="service-tag">Thấm & Cố kết</span>
+          <span class="service-tag">Tải trọng tấm bàn</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-detail">
+      <div class="service-detail__icon-wrap"><i class="fas fa-road"></i></div>
+      <div class="service-detail__content">
+        <h3>Vật Liệu Xây Dựng</h3>
+        <p>Kiểm định chất lượng tất cả các loại vật liệu xây dựng: gạch, đá, cát, xi măng, nhựa đường, vật liệu chống thấm theo đúng tiêu chuẩn TCVN hiện hành.</p>
+        <div class="service-list">
+          <span class="service-tag">Xi măng Portland</span>
+          <span class="service-tag">Gạch xây dựng</span>
+          <span class="service-tag">Đá dăm, cát vàng</span>
+          <span class="service-tag">Nhựa đường đường bộ</span>
+          <span class="service-tag">Sơn & Vật liệu chống thấm</span>
+          <span class="service-tag">Gạch granite, ceramic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Equipment -->
+<section class="section section--gray" id="thiet-bi">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Trang thiết bị</span>
+      <h2>Thiết Bị Hiện Đại</h2>
+      <p>Hệ thống máy móc thiết bị đồng bộ, được kiểm định định kỳ</p>
+    </div>
+    <div class="equipment-grid">
+      <div class="equipment-card">
+        <span class="equipment-card__icon">⚡</span>
+        <h4>Máy PDA (Pile Driving Analyzer)</h4>
+        <p>Thiết bị phân tích cọc bằng phương pháp biến dạng lớn, nhập khẩu từ Mỹ (PDI USA).</p>
+      </div>
+      <div class="equipment-card">
+        <span class="equipment-card__icon">🔬</span>
+        <h4>Máy nén bê tông tự động</h4>
+        <p>Máy nén thuỷ lực 3000kN, kết nối phần mềm tự động ghi và phân tích kết quả.</p>
+      </div>
+      <div class="equipment-card">
+        <span class="equipment-card__icon">📡</span>
+        <h4>Máy siêu âm bê tông</h4>
+        <p>Thiết bị PUNDIT Lab+, đo tốc độ xung siêu âm kiểm tra chất lượng bê tông.</p>
+      </div>
+      <div class="equipment-card">
+        <span class="equipment-card__icon">🔩</span>
+        <h4>Máy kéo thép vạn năng</h4>
+        <p>Máy thử kéo 100kN xác định giới hạn chảy, cường độ kéo đứt, độ giãn dài thép.</p>
+      </div>
+      <div class="equipment-card">
+        <span class="equipment-card__icon">🌡️</span>
+        <h4>Súng bật nảy Schmidt</h4>
+        <p>Kiểm tra không phá hủy cường độ bê tông hiện trường, nhanh chóng và tiện lợi.</p>
+      </div>
+      <div class="equipment-card">
+        <span class="equipment-card__icon">🏔️</span>
+        <h4>Thiết bị khoan SPT</h4>
+        <p>Bộ thiết bị khoan và thí nghiệm xuyên tiêu chuẩn đánh giá sức chịu tải nền đất.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Staff -->
+<section class="section" id="nhan-su">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Nhân sự</span>
+      <h2>Đội Ngũ Chuyên Gia</h2>
+      <p>50+ kỹ sư và chuyên gia kiểm định được đào tạo chuyên sâu và có chứng chỉ hành nghề</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div style="background:var(--gray-50);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--gray-200)">
+        <div style="font-size:2rem;margin-bottom:12px">👷</div>
+        <h4 style="margin-bottom:8px">Kỹ sư thí nghiệm cọc</h4>
+        <p style="font-size:.875rem;color:var(--gray-500);line-height:1.7">Chuyên gia PDA, PIT với chứng chỉ quốc tế PDI. Có kinh nghiệm trên hàng trăm dự án lớn.</p>
+      </div>
+      <div style="background:var(--gray-50);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--gray-200)">
+        <div style="font-size:2rem;margin-bottom:12px">🔬</div>
+        <h4 style="margin-bottom:8px">Kỹ thuật viên phòng lab</h4>
+        <p style="font-size:.875rem;color:var(--gray-500);line-height:1.7">Được đào tạo tại các trường đại học kỹ thuật hàng đầu, có chứng chỉ kiểm định VILAS.</p>
+      </div>
+      <div style="background:var(--gray-50);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--gray-200)">
+        <div style="font-size:2rem;margin-bottom:12px">📊</div>
+        <h4 style="margin-bottom:8px">Chuyên gia địa kỹ thuật</h4>
+        <p style="font-size:.875rem;color:var(--gray-500);line-height:1.7">Thạc sĩ và tiến sĩ chuyên ngành địa kỹ thuật, tư vấn giải pháp nền móng phức tạp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="section section--gray" id="chung-chi">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Chứng nhận</span>
+      <h2>Chứng Chỉ &amp; Tiêu Chuẩn</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <span class="cert-card__icon">🏛️</span>
+        <div class="cert-card__title">Phòng TN LAS-XD 1087</div>
+        <div class="cert-card__issuer">Bộ Xây Dựng Việt Nam</div>
+      </div>
+      <div class="cert-card">
+        <span class="cert-card__icon">📋</span>
+        <div class="cert-card__title">ISO 9001:2015</div>
+        <div class="cert-card__issuer">Hệ thống quản lý chất lượng</div>
+      </div>
+      <div class="cert-card">
+        <span class="cert-card__icon">⚗️</span>
+        <div class="cert-card__title">VILAS 1421</div>
+        <div class="cert-card__issuer">Văn phòng công nhận chất lượng</div>
+      </div>
+      <div class="cert-card">
+        <span class="cert-card__icon">🎖️</span>
+        <div class="cert-card__title">Chứng chỉ PDI USA</div>
+        <div class="cert-card__issuer">Pile Dynamics, Inc. USA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <h2>Cần Báo Giá Thí Nghiệm?</h2>
+    <p>Gửi thông tin dự án và chúng tôi sẽ phản hồi trong vòng 2 giờ làm việc</p>
+    <div class="actions">
+      <a href="lien-he.html" class="btn btn-outline">
+        <i class="fas fa-file-alt"></i> Yêu cầu báo giá
+      </a>
+      <a href="tel:0982238668" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)">
+        <i class="fas fa-phone-alt"></i> 0982 238 668
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="logo-mark">ABE</div>
+          <div class="logo-text">
+            <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+            <span class="logo-text__sub">Construction Testing</span>
+          </div>
+        </div>
+        <p>Công ty CP Thí Nghiệm Kiểm Định ABE — đơn vị kiểm định chất lượng xây dựng uy tín với hơn 15 năm kinh nghiệm tại TP.HCM.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Điều hướng</h4>
+        <div class="footer-links">
+          <a href="index.html">Trang chủ</a>
+          <a href="ve-chung-toi.html">Về chúng tôi</a>
+          <a href="du-an.html">Dự án</a>
+          <a href="thi-nghiem.html">Thí nghiệm</a>
+          <a href="tin-tuc.html">Tin tức</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <div class="footer-links">
+          <a href="thi-nghiem.html">Thí nghiệm cọc</a>
+          <a href="thi-nghiem.html">Kiểm định bê tông</a>
+          <a href="thi-nghiem.html">Kiểm định thép</a>
+          <a href="thi-nghiem.html">Thí nghiệm nền móng</a>
+          <a href="thi-nghiem.html">Vật liệu xây dựng</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Số 5 đường 3A, Khu dân cư Phước Thiện, P. Long Bình, TP. Hồ Chí Minh</p>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <p><a href="tel:0982238668">0982 238 668</a></p>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <p><a href="mailto:thinghiemabe@gmail.com">thinghiemabe@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Công ty CP Thí Nghiệm Kiểm Định ABE. All rights reserved.</p>
+      <p><a href="#">Chính sách bảo mật</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <button class="float-btn float-btn--top" aria-label="Về đầu trang"><i class="fas fa-chevron-up"></i></button>
+  <a href="tel:0982238668" class="float-btn float-btn--phone" aria-label="Gọi ngay"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

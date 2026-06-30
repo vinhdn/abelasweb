@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự án mới | ABE Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A2342'/><text y='.9em' font-size='60' x='12' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#F0F4F8;color:#2D3748;min-height:100vh;display:flex}
+    /* --- Sidebar (same as projects.html) --- */
+    .sidebar{width:260px;background:#0A2342;min-height:100vh;position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column}
+    .sidebar__logo{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .sidebar__logo a{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .s-logo-mark{background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;font-weight:800;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+    .s-logo-mark::after{content:'';position:absolute;bottom:-3px;right:-3px;width:10px;height:10px;background:#FF6A1A;border-radius:2px}
+    .s-logo-text{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:.5px}
+    .s-logo-sub{font-size:.65rem;color:rgba(255,255,255,.4)}
+    .sidebar__nav{padding:16px 0;flex:1}
+    .nav-section{padding:8px 20px 4px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3)}
+    .nav-link{display:flex;align-items:center;gap:10px;padding:10px 20px;color:rgba(255,255,255,.6);font-size:.875rem;font-weight:500;text-decoration:none;transition:all .2s;border-left:3px solid transparent}
+    .nav-link:hover{color:#fff;background:rgba(255,255,255,.06)}
+    .nav-link.active{color:#fff;background:rgba(255,106,26,.15);border-left-color:#FF6A1A}
+    .nav-link i{width:18px;text-align:center;font-size:.9rem}
+    .sidebar__footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
+    .user-info{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .user-avatar{width:34px;height:34px;background:#FF6A1A;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;flex-shrink:0}
+    .user-name{font-size:.8rem;font-weight:600;color:#fff}
+    .user-email{font-size:.7rem;color:rgba(255,255,255,.4)}
+    .btn-logout{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:none;border-radius:6px;font-size:.8rem;cursor:pointer;transition:all .2s;font-family:inherit}
+    .btn-logout:hover{background:rgba(239,68,68,.2);color:#FCA5A5}
+    /* --- Main --- */
+    .main{margin-left:260px;flex:1}
+    .topbar{background:#fff;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0;position:sticky;top:0;z-index:10}
+    .topbar__title{font-size:1.1rem;font-weight:700;color:#1A202C}
+    .content{padding:28px;display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+    /* --- Editor card --- */
+    .editor-card{background:#fff;border-radius:12px;border:1px solid #E2E8F0;padding:24px}
+    .editor-card + .editor-card{margin-top:20px}
+    .editor-card h3{font-size:.9rem;font-weight:700;color:#0A2342;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #F0F4F8;display:flex;align-items:center;gap:8px}
+    .editor-card h3 i{color:#FF6A1A}
+    .form-group{margin-bottom:16px}
+    .form-group:last-child{margin-bottom:0}
+    label{display:block;font-size:.8rem;font-weight:600;color:#4A5568;margin-bottom:6px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input[type=text],input[type=number],select,textarea{width:100%;padding:9px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-family:inherit;font-size:.875rem;color:#2D3748;outline:none;transition:border-color .2s;background:#F7F9FC}
+    input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#0A2342;background:#fff}
+    textarea{resize:vertical;min-height:80px}
+    /* Quill */
+    #quillEditor{height:300px;border-bottom-left-radius:8px;border-bottom-right-radius:8px}
+    .ql-toolbar{border:1.5px solid #E2E8F0;border-radius:8px 8px 0 0;background:#F7F9FC}
+    .ql-container{border:1.5px solid #E2E8F0;border-top:none;border-radius:0 0 8px 8px;font-family:'Inter',sans-serif}
+    /* Toggle */
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .toggle-label{font-size:.875rem;font-weight:500;color:#2D3748}
+    .toggle-sub{font-size:.75rem;color:#718096;margin-top:2px}
+    .toggle{position:relative;width:44px;height:24px;flex-shrink:0}
+    .toggle input{opacity:0;width:0;height:0}
+    .toggle-slider{position:absolute;cursor:pointer;inset:0;background:#CBD5E0;border-radius:100px;transition:.2s}
+    .toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+    .toggle input:checked+.toggle-slider{background:#FF6A1A}
+    .toggle input:checked+.toggle-slider::before{transform:translateX(20px)}
+    /* Image upload */
+    .upload-zone{border:2px dashed #CBD5E0;border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:#F7F9FC}
+    .upload-zone:hover,.upload-zone.drag-over{border-color:#0A2342;background:#EFF6FF}
+    .upload-zone i{font-size:2rem;color:#CBD5E0;margin-bottom:10px;display:block;transition:color .2s}
+    .upload-zone:hover i{color:#0A2342}
+    .upload-zone p{font-size:.8rem;color:#718096}
+    .upload-zone strong{color:#0A2342;font-size:.875rem;display:block;margin-bottom:4px}
+    .images-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .img-item{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#E2E8F0}
+    .img-item img{width:100%;height:100%;object-fit:cover}
+    .img-item__cover{position:absolute;top:0;left:0;right:0;background:rgba(255,106,26,.85);color:#fff;font-size:.62rem;font-weight:700;text-align:center;padding:3px;text-transform:uppercase;letter-spacing:.3px}
+    .img-item__actions{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);display:flex;gap:2px;padding:4px;justify-content:flex-end}
+    .img-item__btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:4px;cursor:pointer;font-size:.7rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .img-item__btn:hover{background:rgba(255,255,255,.3)}
+    .img-item__btn.cover{background:rgba(255,106,26,.7)}
+    .upload-progress{background:#E2E8F0;border-radius:100px;height:4px;margin-top:10px;overflow:hidden;display:none}
+    .upload-progress__bar{height:100%;background:#0A2342;border-radius:100px;transition:width .2s}
+    /* Sidebar card */
+    .side-card{background:#fff;border-radius:12px;border:1px solid #E2E8F0;padding:20px;margin-bottom:16px}
+    .side-card h3{font-size:.9rem;font-weight:700;color:#0A2342;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #F0F4F8;display:flex;align-items:center;gap:8px}
+    .side-card h3 i{color:#FF6A1A}
+    .btn-save{width:100%;padding:11px;border-radius:8px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;border:none}
+    .btn-save--primary{background:#FF6A1A;color:#fff;margin-bottom:8px}
+    .btn-save--primary:hover{background:#E05510}
+    .btn-save--outline{background:#fff;color:#0A2342;border:1.5px solid #0A2342}
+    .btn-save--outline:hover{background:#0A2342;color:#fff}
+    .btn-save:disabled{opacity:.6;cursor:not-allowed}
+    .toast{position:fixed;bottom:24px;right:24px;background:#1A202C;color:#fff;padding:12px 20px;border-radius:10px;font-size:.875rem;font-weight:500;z-index:9999;opacity:0;transform:translateY(8px);transition:all .3s;display:flex;align-items:center;gap:10px;max-width:360px}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .toast.success{background:#16a34a}
+    .toast.error{background:#DC2626}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+    @media(max-width:1024px){.content{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar__logo">
+    <a href="../index.html" target="_blank">
+      <div class="s-logo-mark">ABE</div>
+      <div><div class="s-logo-text">ABE Admin</div><div class="s-logo-sub">Quản trị nội dung</div></div>
+    </a>
+  </div>
+  <nav class="sidebar__nav">
+    <div class="nav-section">Bài viết</div>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-newspaper"></i> Quản lý bài viết</a>
+    <a href="editor.html" class="nav-link"><i class="fas fa-plus-circle"></i> Bài viết mới</a>
+    <div class="nav-section" style="margin-top:8px">Dự án</div>
+    <a href="projects.html" class="nav-link"><i class="fas fa-folder-open"></i> Quản lý dự án</a>
+    <a href="project-editor.html" class="nav-link active"><i class="fas fa-plus-circle"></i> Dự án mới</a>
+    <div class="nav-section" style="margin-top:8px">Cài đặt</div>
+    <a href="../index.html" target="_blank" class="nav-link"><i class="fas fa-external-link-alt"></i> Xem trang web</a>
+  </nav>
+  <div class="sidebar__footer">
+    <div class="user-info">
+      <div class="user-avatar" id="userAvatar">A</div>
+      <div><div class="user-name" id="userName">Admin</div><div class="user-email" id="userEmail">—</div></div>
+    </div>
+    <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <span class="topbar__title" id="topbarTitle">Dự án mới</span>
+    <div style="display:flex;gap:8px">
+      <a href="projects.html" style="padding:8px 16px;border-radius:8px;border:1.5px solid #E2E8F0;background:#fff;font-size:.85rem;font-weight:600;color:#2D3748;text-decoration:none;display:flex;align-items:center;gap:6px"><i class="fas fa-arrow-left"></i> Quay lại</a>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- Main column -->
+    <div>
+      <!-- Basic info -->
+      <div class="editor-card">
+        <h3><i class="fas fa-info-circle"></i> Thông tin cơ bản</h3>
+        <div class="form-group">
+          <label for="projName">Tên dự án <span style="color:#DC2626">*</span></label>
+          <input type="text" id="projName" placeholder="Vd: Dự Án Điện Gió Ia Pet – Đak Đoa">
+        </div>
+        <div class="form-group">
+          <label for="projSlug">Slug (URL)</label>
+          <input type="text" id="projSlug" placeholder="tu-dong-tao-tu-ten">
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin:0">
+            <label for="projCategory">Danh mục <span style="color:#DC2626">*</span></label>
+            <select id="projCategory">
+              <option value="">-- Chọn danh mục --</option>
+              <option>Khu đô thị</option>
+              <option>Nhà ở cao tầng</option>
+              <option>Hạ tầng giao thông</option>
+              <option>Khu công nghiệp</option>
+              <option>Thương mại dịch vụ</option>
+              <option>Năng lượng tái tạo</option>
+              <option>Năng lượng mặt trời</option>
+              <option>Công trình công cộng</option>
+              <option>Nông nghiệp công nghệ cao</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="projYear">Năm thực hiện</label>
+            <input type="number" id="projYear" placeholder="2024" min="1990" max="2099">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="projLocation">Địa điểm</label>
+          <input type="text" id="projLocation" placeholder="Vd: TP. Hồ Chí Minh">
+        </div>
+        <div class="form-group">
+          <label for="projExcerpt">Mô tả ngắn</label>
+          <textarea id="projExcerpt" rows="3" placeholder="1-2 câu tóm tắt dự án (hiển thị trên trang danh sách)"></textarea>
+        </div>
+      </div>
+
+      <!-- Description (Quill) -->
+      <div class="editor-card" style="margin-top:20px">
+        <h3><i class="fas fa-align-left"></i> Mô tả chi tiết</h3>
+        <div id="quillEditor"></div>
+      </div>
+    </div>
+
+    <!-- Sidebar column -->
+    <div>
+      <!-- Images -->
+      <div class="side-card">
+        <h3><i class="fas fa-images"></i> Hình ảnh dự án</h3>
+        <p style="font-size:.78rem;color:#718096;margin-bottom:12px">Ảnh đầu tiên sẽ là ảnh bìa. Click <i class="fas fa-star" style="color:#FF6A1A"></i> để đặt ảnh bìa.</p>
+
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('imageInput').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <strong>Nhấn để chọn hoặc kéo thả ảnh</strong>
+          <p>JPG, PNG, WebP · Tối đa 5MB mỗi ảnh</p>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" multiple style="display:none">
+
+        <div class="upload-progress" id="uploadProgress">
+          <div class="upload-progress__bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <div id="uploadStatus" style="font-size:.78rem;color:#718096;margin-top:6px;text-align:center"></div>
+
+        <div class="images-grid" id="imagesGrid" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="side-card">
+        <h3><i class="fas fa-cog"></i> Cài đặt</h3>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Nổi bật (Trang chủ)</div>
+            <div class="toggle-sub">Hiện dự án này trên trang chủ</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="projFeatured"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="form-group" style="margin-top:12px">
+          <label for="projOrder">Thứ tự hiển thị</label>
+          <input type="number" id="projOrder" placeholder="1 = đầu tiên" min="1" value="99">
+        </div>
+      </div>
+
+      <!-- Save buttons -->
+      <div class="side-card">
+        <h3><i class="fas fa-save"></i> Lưu dự án</h3>
+        <button class="btn-save btn-save--primary" id="btnSave">
+          <i class="fas fa-check"></i> Lưu dự án
+        </button>
+        <button class="btn-save btn-save--outline" id="btnBack" onclick="window.location.href='projects.html'">
+          <i class="fas fa-times"></i> Hủy
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script>
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const storage = firebase.storage();
+
+  const params = new URLSearchParams(window.location.search);
+  const editId = params.get('id');
+  let projectImages = []; // [{url, path}]
+  let saving = false;
+
+  // Quill
+  const quill = new Quill('#quillEditor', {
+    theme: 'snow',
+    placeholder: 'Mô tả chi tiết về dự án, phạm vi công việc, kết quả đạt được…',
+    modules: {
+      toolbar: [
+        [{ header: [2, 3, false] }],
+        ['bold', 'italic', 'underline'],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['blockquote', 'link'],
+        ['clean']
+      ]
+    }
+  });
+
+  // Auth guard
+  auth.onAuthStateChanged(async user => {
+    if (!user) { window.location.href = 'index.html'; return; }
+    const token = await user.getIdTokenResult();
+    if (!token.claims.admin) { await auth.signOut(); window.location.href = 'index.html'; return; }
+    document.getElementById('userAvatar').textContent = (user.displayName || user.email || 'A')[0].toUpperCase();
+    document.getElementById('userName').textContent = user.displayName || 'Admin';
+    document.getElementById('userEmail').textContent = user.email || '';
+    if (editId) loadProject(editId);
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => auth.signOut().then(() => window.location.href = 'index.html'));
+
+  // Auto-slug
+  document.getElementById('projName').addEventListener('input', e => {
+    if (!editId || !document.getElementById('projSlug').dataset.manual) {
+      document.getElementById('projSlug').value = toSlug(e.target.value);
+    }
+  });
+  document.getElementById('projSlug').addEventListener('input', e => {
+    e.target.dataset.manual = '1';
+  });
+
+  // Image upload via click or drag
+  const uploadZone = document.getElementById('uploadZone');
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    uploadFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')));
+  });
+  document.getElementById('imageInput').addEventListener('change', e => {
+    uploadFiles(Array.from(e.target.files));
+    e.target.value = '';
+  });
+
+  async function uploadFiles(files) {
+    if (!files.length) return;
+    const progress = document.getElementById('uploadProgress');
+    const bar = document.getElementById('progressBar');
+    const status = document.getElementById('uploadStatus');
+    progress.style.display = 'block';
+    let done = 0;
+
+    for (const file of files) {
+      if (file.size > 5 * 1024 * 1024) { showToast(`${file.name} quá 5MB, bỏ qua.`, 'error'); continue; }
+      status.textContent = `Đang tải ${file.name}…`;
+      const ext = file.name.split('.').pop();
+      const path = `projects/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const ref = storage.ref(path);
+      try {
+        const task = ref.put(file);
+        await new Promise((res, rej) => {
+          task.on('state_changed',
+            snap => { bar.style.width = (snap.bytesTransferred / snap.totalBytes * 100) + '%'; },
+            rej, res
+          );
+        });
+        const url = await ref.getDownloadURL();
+        projectImages.push({ url, path });
+        renderImages();
+        done++;
+        bar.style.width = '0%';
+      } catch (e) { showToast('Lỗi upload: ' + e.message, 'error'); }
+    }
+
+    progress.style.display = 'none';
+    status.textContent = done ? `Đã upload ${done} ảnh.` : '';
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  }
+
+  function renderImages() {
+    const grid = document.getElementById('imagesGrid');
+    grid.innerHTML = projectImages.map((img, i) => `
+      <div class="img-item" id="img-${i}">
+        ${i === 0 ? '<div class="img-item__cover">Ảnh bìa</div>' : ''}
+        <img src="${escHtml(img.url)}" alt="Ảnh ${i+1}">
+        <div class="img-item__actions">
+          ${i !== 0 ? `<button class="img-item__btn cover" title="Đặt làm ảnh bìa" onclick="setCover(${i})"><i class="fas fa-star"></i></button>` : ''}
+          <button class="img-item__btn" title="Xóa ảnh" onclick="removeImage(${i})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>`).join('');
+  }
+
+  function setCover(idx) {
+    if (idx === 0) return;
+    const [cover] = projectImages.splice(idx, 1);
+    projectImages.unshift(cover);
+    renderImages();
+  }
+
+  async function removeImage(idx) {
+    const img = projectImages[idx];
+    if (img.path) {
+      try { await storage.ref(img.path).delete(); } catch (e) {}
+    }
+    projectImages.splice(idx, 1);
+    renderImages();
+  }
+
+  function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  // Load existing project for editing
+  async function loadProject(id) {
+    document.getElementById('topbarTitle').textContent = 'Chỉnh sửa dự án';
+    document.querySelector('title').textContent = 'Chỉnh sửa dự án | ABE Admin';
+    try {
+      const doc = await db.collection('projects').doc(id).get();
+      if (!doc.exists) { showToast('Không tìm thấy dự án', 'error'); return; }
+      const p = doc.data();
+      document.getElementById('projName').value = p.name || '';
+      document.getElementById('projSlug').value = p.slug || '';
+      document.getElementById('projSlug').dataset.manual = '1';
+      document.getElementById('projCategory').value = p.category || '';
+      document.getElementById('projYear').value = p.year || '';
+      document.getElementById('projLocation').value = p.location || '';
+      document.getElementById('projExcerpt').value = p.excerpt || '';
+      document.getElementById('projFeatured').checked = !!p.featured;
+      document.getElementById('projOrder').value = p.order || 99;
+      if (p.description) quill.root.innerHTML = p.description;
+      projectImages = Array.isArray(p.images) ? [...p.images] : [];
+      if (projectImages.length) renderImages();
+    } catch (e) { showToast('Lỗi tải dữ liệu: ' + e.message, 'error'); }
+  }
+
+  // Save
+  document.getElementById('btnSave').addEventListener('click', saveProject);
+
+  async function saveProject() {
+    if (saving) return;
+    const name = document.getElementById('projName').value.trim();
+    const category = document.getElementById('projCategory').value;
+    if (!name) { showToast('Vui lòng nhập tên dự án', 'error'); return; }
+    if (!category) { showToast('Vui lòng chọn danh mục', 'error'); return; }
+
+    saving = true;
+    const btn = document.getElementById('btnSave');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spin"></div> Đang lưu…';
+
+    try {
+      const data = {
+        name,
+        slug: document.getElementById('projSlug').value.trim() || toSlug(name),
+        category,
+        year: parseInt(document.getElementById('projYear').value) || null,
+        location: document.getElementById('projLocation').value.trim(),
+        excerpt: document.getElementById('projExcerpt').value.trim(),
+        description: quill.root.innerHTML,
+        coverImage: projectImages.length ? projectImages[0].url : '',
+        coverPath: projectImages.length ? projectImages[0].path : '',
+        images: projectImages,
+        featured: document.getElementById('projFeatured').checked,
+        order: parseInt(document.getElementById('projOrder').value) || 99,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      };
+
+      if (editId) {
+        await db.collection('projects').doc(editId).update(data);
+        showToast('Đã cập nhật dự án!', 'success');
+      } else {
+        data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+        await db.collection('projects').add(data);
+        showToast('Đã tạo dự án mới!', 'success');
+        setTimeout(() => window.location.href = 'projects.html', 1500);
+      }
+    } catch (e) { showToast('Lỗi: ' + e.message, 'error'); }
+
+    saving = false;
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-check"></i> Lưu dự án';
+  }
+
+  function showToast(msg, type='') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (type ? ' '+type : '');
+    setTimeout(() => t.className = 'toast', 3500);
+  }
+</script>
+</body>
+</html>

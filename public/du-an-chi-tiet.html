@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="metaDesc" content="Chi tiết dự án thí nghiệm kiểm định của ABE">
+  <title id="pageTitle">Dự án | ABE - Thí Nghiệm Kiểm Định</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A2342'/><text y='.9em' font-size='60' x='12' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Hero */
+    .project-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;overflow:hidden}
+    .project-hero__bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease}
+    .project-hero:hover .project-hero__bg{transform:scale(1.03)}
+    .project-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,25,41,.92) 0%,rgba(7,25,41,.4) 60%,transparent 100%)}
+    .project-hero__content{position:relative;padding:148px 0 48px;width:100%}
+    .project-hero__badge{display:inline-block;background:var(--orange);color:#fff;padding:5px 14px;border-radius:100px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+    .project-hero__title{color:#fff;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1.2;max-width:700px;margin-bottom:14px}
+    .project-hero__meta{display:flex;gap:20px;flex-wrap:wrap}
+    .project-hero__meta-item{color:rgba(255,255,255,.7);font-size:.9rem;display:flex;align-items:center;gap:6px}
+    .project-hero__meta-item i{color:var(--orange-light);width:14px}
+
+    /* Layout */
+    .project-layout{display:grid;grid-template-columns:1fr 300px;gap:40px;padding:48px 0}
+    .project-content{font-size:1rem;line-height:1.85;color:#2D3748}
+    .project-content h2{font-size:1.4rem;color:#1A202C;margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid #E2E8F0}
+    .project-content h3{font-size:1.1rem;color:#1A202C;margin:20px 0 8px}
+    .project-content p{margin-bottom:14px}
+    .project-content ul,.project-content ol{margin:0 0 14px 24px;line-height:1.85}
+    .project-content li{margin-bottom:6px}
+    .project-content blockquote{border-left:4px solid var(--orange);padding:10px 18px;background:rgba(255,106,26,.06);border-radius:0 8px 8px 0;margin:18px 0;color:#4A5568;font-style:italic}
+
+    /* Image gallery */
+    .gallery-section{margin-top:40px}
+    .gallery-section h2{font-size:1.2rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+    .gallery-section h2 i{color:var(--orange)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery-item{border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--gray-100)}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .gallery-item:hover img{transform:scale(1.05)}
+    .gallery-item-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--gray-400);font-size:2rem}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+    .lightbox.open{opacity:1;pointer-events:all}
+    .lightbox__img{max-width:90vw;max-height:85vh;border-radius:8px;object-fit:contain;transition:opacity .2s}
+    .lightbox__close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .lightbox__close:hover{background:rgba(255,255,255,.25)}
+    .lightbox__prev,.lightbox__next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .lightbox__prev{left:20px}
+    .lightbox__next{right:20px}
+    .lightbox__prev:hover,.lightbox__next:hover{background:rgba(255,255,255,.25)}
+    .lightbox__counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-size:.875rem}
+
+    /* Sidebar */
+    .project-sidebar{position:sticky;top:100px}
+    .info-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px}
+    .info-card h3{font-size:.95rem;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--orange);display:inline-block}
+    .info-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--gray-100)}
+    .info-row:last-child{border:none;padding-bottom:0}
+    .info-row i{color:var(--orange);width:16px;margin-top:2px;flex-shrink:0}
+    .info-label{font-size:.75rem;color:var(--gray-400);display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px}
+    .info-val{font-size:.9rem;font-weight:600;color:var(--gray-900)}
+
+    /* Related */
+    .related-pcard{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100);text-decoration:none}
+    .related-pcard:last-child{border:none;padding-bottom:0}
+    .related-pcard__thumb{width:64px;height:52px;border-radius:6px;overflow:hidden;flex-shrink:0;background:var(--gray-100)}
+    .related-pcard__thumb img{width:100%;height:100%;object-fit:cover}
+    .related-pcard__thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:.9rem}
+    .related-pcard__name{font-size:.8rem;font-weight:600;color:var(--gray-900);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+    .related-pcard:hover .related-pcard__name{color:var(--navy)}
+    .related-pcard__loc{font-size:.7rem;color:var(--gray-400);margin-top:3px}
+
+    /* Loading/error */
+    .loading-wrap,.error-wrap{min-height:50vh;display:flex;align-items:center;justify-content:center;padding:60px 20px;text-align:center}
+    .spin{width:36px;height:36px;border:3px solid var(--gray-200);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px}
+
+    @media(max-width:1024px){.project-layout{grid-template-columns:1fr}.project-sidebar{position:static}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="header-top__contacts">
+        <a href="tel:0982238668"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+        <a href="mailto:thinghiemabe@gmail.com"><i class="fas fa-envelope"></i> thinghiemabe@gmail.com</a>
+      </div>
+      <div class="header-top__right">
+        <div class="header-top__socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="logo-mark">ABE</div>
+        <div class="logo-text">
+          <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+          <span class="logo-text__sub">Construction Testing &amp; Certification</span>
+        </div>
+      </a>
+      <ul class="navbar__menu">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="has-dropdown">
+          <a href="ve-chung-toi.html">Giới thiệu <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            <li><a href="ve-chung-toi.html#nang-luc">Hồ sơ năng lực</a></li>
+          </ul>
+        </li>
+        <li class="active"><a href="du-an.html">Dự án</a></li>
+        <li class="has-dropdown">
+          <a href="thi-nghiem.html">Thí nghiệm <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="dropdown">
+            <li><a href="thi-nghiem.html#nhan-su">Nhân sự</a></li>
+            <li><a href="thi-nghiem.html#thiet-bi">Thiết bị</a></li>
+            <li><a href="thi-nghiem.html#chung-chi">Chứng chỉ</a></li>
+          </ul>
+        </li>
+        <li><a href="tin-tuc.html">Tin tức</a></li>
+        <li><a href="lien-he.html" class="btn-cta">Liên hệ</a></li>
+      </ul>
+      <button class="navbar__toggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero (populated by JS) -->
+<div id="projectHero" style="display:none">
+  <div class="project-hero" id="heroEl">
+    <div class="project-hero__bg" id="heroBg"></div>
+    <div class="project-hero__overlay"></div>
+    <div class="container project-hero__content">
+      <span class="project-hero__badge" id="heroCat">—</span>
+      <h1 class="project-hero__title" id="heroTitle">—</h1>
+      <div class="project-hero__meta">
+        <span class="project-hero__meta-item"><i class="fas fa-map-marker-alt"></i> <span id="heroLocation">—</span></span>
+        <span class="project-hero__meta-item"><i class="fas fa-calendar-alt"></i> <span id="heroYear">—</span></span>
+      </div>
+      <nav class="breadcrumb" style="margin-top:16px">
+        <a href="index.html" style="color:rgba(255,255,255,.6)">Trang chủ</a>
+        <span class="sep" style="color:rgba(255,255,255,.4)">›</span>
+        <a href="du-an.html" style="color:rgba(255,255,255,.6)">Dự án</a>
+        <span class="sep" style="color:rgba(255,255,255,.4)">›</span>
+        <span class="cur" style="color:#fff" id="heroBread">—</span>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading-wrap" id="loadingWrap">
+  <div><div class="spin"></div><p style="color:var(--gray-500)">Đang tải dự án…</p></div>
+</div>
+
+<!-- Error -->
+<div class="error-wrap" id="errorWrap" style="display:none">
+  <div>
+    <div style="font-size:3rem;margin-bottom:16px">😕</div>
+    <h2 style="margin-bottom:12px">Không tìm thấy dự án</h2>
+    <p style="color:var(--gray-500);margin-bottom:24px" id="errorMsg">Dự án không tồn tại hoặc đã bị xóa.</p>
+    <a href="du-an.html" class="btn btn-navy">Quay lại danh sách dự án</a>
+  </div>
+</div>
+
+<!-- Content -->
+<div id="projectBody" style="display:none">
+  <div class="container">
+    <div class="project-layout">
+      <!-- Main -->
+      <article>
+        <div class="project-content" id="projectDescription"></div>
+
+        <!-- Gallery -->
+        <div class="gallery-section" id="gallerySection" style="display:none">
+          <h2><i class="fas fa-images"></i> Hình ảnh dự án</h2>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <div style="margin-top:36px;padding-top:24px;border-top:1px solid var(--gray-200)">
+          <a href="du-an.html" class="btn btn-outline-navy" style="gap:8px">
+            <i class="fas fa-arrow-left"></i> Quay lại dự án
+          </a>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="project-sidebar">
+        <div class="info-card">
+          <h3>Thông tin dự án</h3>
+          <div class="info-row">
+            <i class="fas fa-tag"></i>
+            <div><span class="info-label">Hạng mục</span><span class="info-val" id="infoCategory">—</span></div>
+          </div>
+          <div class="info-row">
+            <i class="fas fa-map-marker-alt"></i>
+            <div><span class="info-label">Địa điểm</span><span class="info-val" id="infoLocation">—</span></div>
+          </div>
+          <div class="info-row">
+            <i class="fas fa-calendar-check"></i>
+            <div><span class="info-label">Năm thực hiện</span><span class="info-val" id="infoYear">—</span></div>
+          </div>
+        </div>
+
+        <div class="info-card" style="background:var(--navy);border:none">
+          <h3 style="color:#fff;border-bottom-color:var(--orange)">Cần tư vấn?</h3>
+          <p style="color:rgba(255,255,255,.55);font-size:.84rem;margin:16px 0 16px;line-height:1.7">Liên hệ ngay để được hỗ trợ kỹ thuật và báo giá kiểm định.</p>
+          <a href="tel:0982238668" style="display:flex;align-items:center;gap:8px;color:var(--orange-light);font-weight:700;margin-bottom:12px"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+          <a href="lien-he.html" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Gửi yêu cầu</a>
+        </div>
+
+        <div class="info-card" id="relatedCard" style="display:none">
+          <h3>Dự án liên quan</h3>
+          <div id="relatedProjects"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-banner" id="ctaBanner" style="display:none">
+  <div class="container">
+    <h2>Dự Án Của Bạn Sẽ Là Tiếp Theo?</h2>
+    <p>Liên hệ ngay để được tư vấn và báo giá thí nghiệm kiểm định miễn phí</p>
+    <div class="actions">
+      <a href="lien-he.html" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Gửi yêu cầu</a>
+      <a href="tel:0982238668" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)"><i class="fas fa-phone-alt"></i> 0982 238 668</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="logo-mark">ABE</div>
+          <div class="logo-text">
+            <span class="logo-text__main">Thí Nghiệm Kiểm Định</span>
+            <span class="logo-text__sub">Construction Testing</span>
+          </div>
+        </div>
+        <p>Công ty CP Thí Nghiệm Kiểm Định ABE — đơn vị kiểm định chất lượng xây dựng uy tín với hơn 15 năm kinh nghiệm.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Điều hướng</h4>
+        <div class="footer-links">
+          <a href="index.html">Trang chủ</a><a href="ve-chung-toi.html">Về chúng tôi</a>
+          <a href="du-an.html">Dự án</a><a href="thi-nghiem.html">Thí nghiệm</a>
+          <a href="tin-tuc.html">Tin tức</a><a href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Dịch vụ</h4>
+        <div class="footer-links">
+          <a href="thi-nghiem.html">Thí nghiệm cọc</a><a href="thi-nghiem.html">Kiểm định bê tông</a>
+          <a href="thi-nghiem.html">Kiểm định thép</a><a href="thi-nghiem.html">Thí nghiệm nền móng</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Liên hệ</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><p>Số 5 đường 3A, Khu dân cư Phước Thiện, P. Long Bình, TP. Hồ Chí Minh</p></div>
+        <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><p><a href="tel:0982238668">0982 238 668</a></p></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><p><a href="mailto:thinghiemabe@gmail.com">thinghiemabe@gmail.com</a></p></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Công ty CP Thí Nghiệm Kiểm Định ABE. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <button class="float-btn float-btn--top" aria-label="Về đầu trang"><i class="fas fa-chevron-up"></i></button>
+  <a href="tel:0982238668" class="float-btn float-btn--phone" aria-label="Gọi ngay"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lbClose"><i class="fas fa-times"></i></button>
+  <button class="lightbox__prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+  <img src="" alt="" class="lightbox__img" id="lbImg">
+  <button class="lightbox__next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+  <span class="lightbox__counter" id="lbCounter"></span>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script>
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const db = firebase.firestore();
+
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get('id');
+
+  let galleryImages = [];
+  let lbIndex = 0;
+
+  function escHtml(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  async function loadProject() {
+    if (!projectId) { showError('Không có ID dự án.'); return; }
+    try {
+      const doc = await db.collection('projects').doc(projectId).get();
+      if (!doc.exists) { showError('Dự án không tồn tại.'); return; }
+      renderProject({ id: doc.id, ...doc.data() });
+      loadRelated(doc.data().category, projectId);
+    } catch (e) { showError('Lỗi tải dự án: ' + e.message); }
+  }
+
+  function renderProject(p) {
+    document.getElementById('loadingWrap').style.display = 'none';
+    document.getElementById('projectHero').style.display = 'block';
+    document.getElementById('projectBody').style.display = 'block';
+    document.getElementById('ctaBanner').style.display = 'block';
+
+    document.getElementById('pageTitle').textContent = p.name + ' | ABE';
+    document.getElementById('metaDesc').content = p.excerpt || p.name;
+
+    const grad = PROJECT_GRADIENTS[p.category] || PROJECT_GRADIENTS.default;
+    const icon = PROJECT_ICONS[p.category] || PROJECT_ICONS.default;
+    const heroBg = document.getElementById('heroBg');
+    if (p.coverImage) {
+      heroBg.style.backgroundImage = `url(${JSON.stringify(p.coverImage)})`;
+    } else {
+      heroBg.style.background = grad;
+      heroBg.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;color:rgba(255,255,255,.07)"><i class="fas ${icon}"></i></div>`;
+    }
+
+    document.getElementById('heroCat').textContent = p.category || 'Dự án';
+    document.getElementById('heroTitle').textContent = p.name;
+    document.getElementById('heroLocation').textContent = p.location || '';
+    document.getElementById('heroYear').textContent = p.year || '';
+    document.getElementById('heroBread').textContent = p.name.length > 35 ? p.name.substr(0,35)+'…' : p.name;
+    document.getElementById('infoCategory').textContent = p.category || '—';
+    document.getElementById('infoLocation').textContent = p.location || '—';
+    document.getElementById('infoYear').textContent = p.year || '—';
+
+    document.getElementById('projectDescription').innerHTML = p.description || '<p>Chưa có mô tả.</p>';
+
+    const images = (p.images || []).filter(img => img && img.url);
+    if (images.length > 1) {
+      galleryImages = images.map(img => img.url);
+      const gallerySection = document.getElementById('gallerySection');
+      gallerySection.style.display = 'block';
+      document.getElementById('galleryGrid').innerHTML = images.map((img, i) =>
+        `<div class="gallery-item" data-idx="${i}" onclick="openLightbox(${i})">
+          <img src="${escHtml(img.url)}" alt="${escHtml(p.name)} - ảnh ${i+1}" loading="lazy">
+        </div>`
+      ).join('');
+    }
+  }
+
+  async function loadRelated(category, excludeId) {
+    try {
+      const snap = await db.collection('projects')
+        .where('category', '==', category)
+        .limit(5)
+        .get();
+      const items = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(p => p.id !== excludeId)
+        .slice(0, 3);
+      if (!items.length) return;
+
+      document.getElementById('relatedCard').style.display = 'block';
+      document.getElementById('relatedProjects').innerHTML = items.map(p => {
+        const grad = PROJECT_GRADIENTS[p.category] || PROJECT_GRADIENTS.default;
+        const icon = PROJECT_ICONS[p.category] || PROJECT_ICONS.default;
+        return `<a href="du-an-chi-tiet.html?id=${p.id}" class="related-pcard">
+          <div class="related-pcard__thumb" style="${p.coverImage ? '' : 'background:'+grad}">
+            ${p.coverImage
+              ? `<img src="${escHtml(p.coverImage)}" alt="${escHtml(p.name)}">`
+              : `<div class="related-pcard__thumb-placeholder"><i class="fas ${icon}"></i></div>`}
+          </div>
+          <div>
+            <div class="related-pcard__name">${escHtml(p.name)}</div>
+            <div class="related-pcard__loc"><i class="fas fa-map-marker-alt" style="margin-right:4px"></i>${escHtml(p.location||'')} · ${p.year||''}</div>
+          </div>
+        </a>`;
+      }).join('');
+    } catch (e) {}
+  }
+
+  function showError(msg) {
+    document.getElementById('loadingWrap').style.display = 'none';
+    document.getElementById('errorWrap').style.display = 'flex';
+    document.getElementById('errorMsg').textContent = msg;
+  }
+
+  // Lightbox
+  function openLightbox(idx) {
+    lbIndex = idx;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function updateLightbox() {
+    document.getElementById('lbImg').src = galleryImages[lbIndex] || '';
+    document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${galleryImages.length}`;
+    document.getElementById('lbPrev').style.display = lbIndex > 0 ? 'flex' : 'none';
+    document.getElementById('lbNext').style.display = lbIndex < galleryImages.length - 1 ? 'flex' : 'none';
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => { if (lbIndex > 0) { lbIndex--; updateLightbox(); } });
+  document.getElementById('lbNext').addEventListener('click', () => { if (lbIndex < galleryImages.length-1) { lbIndex++; updateLightbox(); } });
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft' && lbIndex > 0) { lbIndex--; updateLightbox(); }
+    if (e.key === 'ArrowRight' && lbIndex < galleryImages.length-1) { lbIndex++; updateLightbox(); }
+  });
+
+  loadProject();
+</script>
+</body>
+</html>

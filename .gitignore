@@ -1,0 +1,4 @@
+*-adminsdk*.json
+.firebase/
+node_modules/
+scripts/create-admin.js
