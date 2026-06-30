@@ -1,0 +1,1 @@
+GOOGLE_APPLICATION_CREDENTIALS="vpn-phudien-firebase-adminsdk-fbsvc-5c9e793250.json" firebase deploy --only hosting:abelas --project vpn-phudien 2>&1
